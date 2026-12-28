@@ -1,0 +1,29 @@
+# Publishes to npm on a version tag with OIDC trusted publishing, no stored token.
+# One-time setup on npmjs.com: package settings, Trusted Publisher, GitHub Actions,
+# repo HasData/google-serp-api, workflow publish.yml.
+
+name: publish
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  npm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # No registry-url: with it npm uses a placeholder token instead of OIDC
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Set version from the tag
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
+      - run: npm publish --access public
