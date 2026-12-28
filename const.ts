@@ -1,2 +1,1 @@
-export const HASDATA_API_URL = 'https://api.hasdata.com';
-export const HASDATA_API_ENDPOINT = '/scrape/google/serp';
+export const GOOGLE_SERP_API = 'https://api.hasdata.com/scrape/google/serp';
